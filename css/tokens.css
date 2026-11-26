@@ -1,0 +1,46 @@
+/* =========================================================
+   GSMIL design tokens
+   Edit colours, fonts and spacing here only.
+   ========================================================= */
+
+:root {
+  /* Approved brand palette */
+  --ink-navy: #142b45;
+  --heritage-green: #24533f;
+  --antique-brass: #b99756;
+  --warm-ivory: #fff4dd;
+  --pure-white: #ffffff;
+
+  /* Supporting tones (derived, for text and borders) */
+  --navy-deep: #0d1f33;
+  --text: #1f2a37;
+  --text-soft: #4b5867;
+  --line: #e3e0d6;
+  --brass-dark: #8f7238; /* brass for small text on white: better contrast */
+
+  /* Typography */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --fs-display: clamp(2.4rem, 5vw, 4rem);
+  --fs-h1: clamp(2rem, 4vw, 3rem);
+  --fs-h2: clamp(1.6rem, 3vw, 2.25rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  /* Spacing and layout */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --container: 1180px;
+  --radius: 6px;
+
+  /* Effects */
+  --shadow-soft: 0 6px 24px rgba(20, 43, 69, 0.08);
+  --transition: 0.25s ease;
+}
