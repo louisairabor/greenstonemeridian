@@ -1,0 +1,524 @@
+/* =========================================================
+   ABOUT PAGE (loads after style.css)
+   ========================================================= */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes sway {
+  from {
+    transform: scaleX(0.7);
+  }
+  to {
+    transform: scaleX(1.1);
+  }
+}
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+
+/* Hero */
+.page-hero {
+  background: linear-gradient(115deg, var(--navy-deep) 35%, var(--navy-mid));
+  color: var(--white);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  overflow: hidden;
+}
+.page-hero-inner {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(2rem, 6vw, 4rem);
+  align-items: center;
+}
+.crumbs {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+.crumbs a:hover {
+  color: var(--gold);
+}
+.crumbs [aria-current] {
+  color: var(--white);
+}
+.page-hero .hero-title {
+  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 1.3rem;
+}
+.page-hero .hero-lead {
+  max-width: 34rem;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+.page-hero .hero-line > span {
+  animation: lineUp 1s var(--expo) calc(0.25s + var(--l, 0) * 0.12s) both;
+}
+.page-hero .crumbs,
+.page-hero .hero-eyebrow {
+  animation: rise 0.8s var(--expo) 0.05s both;
+}
+.page-hero .hero-lead {
+  animation: rise 0.9s var(--expo) 0.65s both;
+}
+
+/* Globe: the one bold moment. The gold dot sits near Lagos, close to 0° longitude */
+.globe {
+  width: min(100%, 380px);
+  justify-self: center;
+  fill: none;
+  stroke: rgba(198, 161, 91, 0.5);
+  stroke-width: 1.2;
+}
+.globe .draw {
+  stroke-dasharray: 1;
+  animation: draw 2.4s var(--expo) calc(0.3s + var(--g) * 0.18s) backwards;
+}
+.globe .sway {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sway 14s ease-in-out infinite alternate;
+}
+.globe .dot {
+  fill: var(--gold);
+  stroke: none;
+}
+.globe .ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  animation: pulse 2.6s ease-out infinite;
+}
+
+/* Facts */
+.facts {
+  background: var(--grey-light);
+  border-bottom: 1px solid var(--line);
+}
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 2rem 1.5rem;
+  border-left: 1px solid var(--line);
+}
+.fact:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.fact .stat-num {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+/* Story */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.story-text {
+  max-width: 38rem;
+}
+.story-text p {
+  color: var(--text-soft);
+  line-height: 1.75;
+}
+.story-text .lead {
+  font-size: 1.25rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Pillars */
+.pillars {
+  background: var(--grey-light);
+}
+.pillars-head {
+  max-width: 36rem;
+  margin-bottom: 2.5rem;
+}
+.pillar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 1.4rem;
+  align-items: center;
+  padding: 1.6rem 0.5rem;
+  border-top: 1px solid var(--line);
+}
+.pillar:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.pillar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--expo);
+}
+.pillar:hover::before {
+  transform: scaleX(1);
+}
+.pillar-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: var(--gold);
+  transition:
+    background var(--ease),
+    color var(--ease),
+    transform 0.5s var(--expo);
+}
+.pillar-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.pillar:hover .pillar-icon {
+  background: var(--gold);
+  color: var(--navy);
+  transform: rotate(-6deg);
+}
+.pillar h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+}
+.pillar p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+.pillar > svg {
+  color: var(--navy);
+  transition: transform 0.4s var(--expo);
+}
+.pillar:hover > svg {
+  transform: translateX(6px);
+}
+
+/* Values */
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.values-head {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+}
+.value {
+  position: relative;
+  padding: 1.3rem 0 1.3rem 1.6rem;
+  border-left: 2px solid var(--line);
+}
+.value::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.9s var(--expo) var(--d, 0s);
+}
+.value.is-visible::before {
+  transform: scaleY(1);
+}
+.value h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+.value p {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.93rem;
+  color: var(--text-soft);
+}
+
+/* Commitments */
+.commit {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.8);
+}
+.commit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.commit-item {
+  display: block;
+  padding-top: 1.4rem;
+  border-top: 2px solid rgba(255, 255, 255, 0.18);
+  transition: border-color 0.4s ease;
+}
+.commit-item:hover {
+  border-color: var(--gold);
+}
+.commit-item h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+  color: var(--white);
+}
+.commit-item p {
+  max-width: 28rem;
+  margin: 0 0 1rem;
+}
+.commit-item span {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Closing call to action */
+.about-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.about-cta h2 {
+  margin: 0 0 0.5rem;
+}
+.about-cta p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+  .page-hero-inner,
+  .story-grid,
+  .values-grid,
+  .commit-grid {
+    grid-template-columns: 1fr;
+  }
+  .globe {
+    width: min(70%, 260px);
+    justify-self: start;
+  }
+  .values-head {
+    position: static;
+  }
+}
+@media (max-width: 560px) {
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .fact,
+  .fact:first-child {
+    padding: 1.1rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .fact:first-child {
+    border-top: 0;
+  }
+  .pillar {
+    grid-template-columns: 48px 1fr;
+    gap: 1rem;
+  }
+  .pillar > svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe .sway,
+  .globe .ring {
+    animation: none;
+  }
+  .value::before {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   UNSPLASH IMAGES — About page
+   ========================================================= */
+
+/* Page hero — full-bleed background photo with navy overlay */
+.page-hero {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(10, 24, 41, 0.82) 35%,
+      rgba(16, 36, 58, 0.65) 100%
+    ),
+    url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80")
+      center/cover no-repeat;
+  /* Construction cranes — Scott Blake on Unsplash */
+}
+
+/* Story section — image column */
+.story-img {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 420px;
+  background: url("https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=900&q=80")
+    center/cover no-repeat;
+  /* Steel construction structure — Ricardo Gomez Angel on Unsplash */
+}
+.story-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 24, 41, 0.35) 0%,
+    transparent 60%
+  );
+}
+/* Badge overlay */
+.story-img-badge {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 2;
+  background: rgba(10, 24, 41, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(198, 161, 91, 0.4);
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  color: var(--white);
+}
+.story-img-badge strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+}
+.story-img-badge span {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 0.2rem;
+}
+
+/* Make story-grid show img on right */
+.story-grid {
+  align-items: stretch;
+}
+@media (min-width: 901px) {
+  .story-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+/* Commit section — image backgrounds on each commit card */
+.commit-item--safety {
+  background:
+    linear-gradient(
+      to right,
+      rgba(10, 24, 41, 0.88) 0%,
+      rgba(10, 24, 41, 0.6) 100%
+    ),
+    url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80")
+      center/cover no-repeat;
+  /* Construction workers on site */
+  border-radius: 10px;
+  padding: 2rem;
+}
+.commit-item--sustain {
+  background:
+    linear-gradient(
+      to right,
+      rgba(15, 56, 40, 0.88) 0%,
+      rgba(23, 75, 56, 0.6) 100%
+    ),
+    url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=80")
+      center/cover no-repeat;
+  /* Green leaves — Annie Spratt on Unsplash */
+  border-radius: 10px;
+  padding: 2rem;
+}
+.commit-item--safety h3,
+.commit-item--sustain h3 {
+  color: var(--white) !important;
+}
+.commit-item--safety p,
+.commit-item--sustain p {
+  color: rgba(255, 255, 255, 0.75);
+}
+.commit-item--safety span,
+.commit-item--sustain span {
+  color: var(--gold);
+}
+
+/* Values section — add a subtle background visual */
+#values {
+  background: linear-gradient(
+    to bottom right,
+    var(--white) 60%,
+    var(--grey-light) 100%
+  );
+}
+
+/* Contact page hero */
+.page-hero--plain {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(10, 24, 41, 0.88) 40%,
+      rgba(16, 36, 58, 0.7) 100%
+    ),
+    url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1800&q=80")
+      center/cover no-repeat;
+  /* Business handshake / partnership — Photo on Unsplash */
+}
+
+/* Contact page — decorative image strip above reach sidebar */
+.reach-img {
+  height: 180px;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  margin: -2.2rem -2.2rem 1.4rem;
+  /* inherits reach padding, so negative margins bleed edge-to-edge */
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(10, 24, 41, 0.25) 0%,
+      rgba(10, 24, 41, 0.65) 100%
+    ),
+    url("https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=800&q=80")
+      center/cover no-repeat;
+  /* Modern industrial building — Matthew Henry on Unsplash */
+}
+@media (max-width: 900px) {
+  .reach-img {
+    margin: -1.5rem -1.5rem 1.2rem;
+  }
+}
