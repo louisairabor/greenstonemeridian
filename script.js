@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    GREENSTONE MERIDIAN INDUSTRIES LIMITED (GSMIL)
    script.js
 
@@ -19,7 +19,7 @@
 
   var CONFIG = {
     // Must match the mobile navigation breakpoint in style.css (max-width: 1180px)
-    mobileNavBreakpoint: 1180,
+    mobileNavBreakpoint: 980,
     // Scroll distance (px) before the header changes style / back-to-top appears
     headerScrollThreshold: 10,
     backToTopThreshold: 600,
@@ -134,6 +134,14 @@
     function setDrop(li, open) {
       li.classList.toggle("is-open", open);
       $(".dd-toggle", li).setAttribute("aria-expanded", String(open));
+      // Position mega-dropdown below the pill on desktop
+      if (open && window.innerWidth > CONFIG.mobileNavBreakpoint) {
+        var mega = $(".mega-dropdown", li);
+        if (mega && header) {
+          var headerBottom = header.getBoundingClientRect().bottom;
+          mega.style.top = headerBottom + 10 + "px";
+        }
+      }
     }
     function closeDrops(except) {
       drops.forEach(function (li) {
@@ -182,7 +190,7 @@
 
     // Choosing any link closes the menu
     nav.addEventListener("click", function (event) {
-      if (event.target.closest("a, .btn-search")) setOpen(false);
+      if (event.target.closest("a")) setOpen(false);
     });
 
     // Clicking outside the header closes everything
@@ -230,10 +238,7 @@
 
     function updateHeader() {
       if (header)
-        header.classList.toggle(
-          "is-scrolled",
-          window.pageYOffset > CONFIG.headerScrollThreshold,
-        );
+        header.classList.toggle("is-scrolled", window.pageYOffset > 20);
     }
 
     function updateActiveLink() {
@@ -960,252 +965,6 @@
      backend later, replace search() with a fetch() that returns the same items.
      ------------------------------------------------------- */
 
-  function initSearch() {
-    var modal = $("#search-modal");
-    var input = $("#search-input");
-    var body = $("#search-body");
-    if (!modal || !input || !body || typeof modal.showModal !== "function")
-      return;
-
-    var index = null;
-    var timer;
-    var token = 0;
-
-    function clean(s) {
-      return String(s || "")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-    function text(el) {
-      return clean(el.innerText || el.textContent);
-    }
-    function esc(s) {
-      return s.replace(/[&<>"]/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-      });
-    }
-    function mark(s, terms) {
-      var re = new RegExp(
-        "(" +
-          terms
-            .map(function (t) {
-              return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            })
-            .join("|") +
-          ")",
-        "gi",
-      );
-      return s
-        .split(re)
-        .map(function (part, i) {
-          return i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part);
-        })
-        .join("");
-    }
-
-    function buildIndex() {
-      var items = [];
-      $$("main section[id], #contact").forEach(function (sec) {
-        var h = $("h2, h1", sec);
-        var title =
-          sec.id === "home"
-            ? "Home"
-            : sec.id === "contact"
-              ? "Contact Us"
-              : h
-                ? text(h)
-                : sec.getAttribute("aria-label") || sec.id;
-        var toPage = sec.id === "contact" && !$("#enquiry-form"); // from other pages, go to contact.html
-        items.push({
-          title: title,
-          text: text(sec),
-          href: toPage ? "contact.html" : "#" + sec.id,
-          type: "Page",
-        });
-      });
-      $$(".service-card h3").forEach(function (h) {
-        items.push({
-          title: text(h),
-          text: "",
-          href: "#services",
-          type: "Service",
-        });
-      });
-      $$(".news-card").forEach(function (card) {
-        var t = $(".news-card-title", card);
-        var d = $(".news-date", card);
-        if (t)
-          items.push({
-            title: text(t),
-            text: d ? text(d) : "",
-            href: "#news",
-            type: "News",
-          });
-      });
-      return items;
-    }
-
-    function search(q) {
-      var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-      var hits = [];
-      index.forEach(function (item) {
-        var t = item.title.toLowerCase();
-        var x = item.text.toLowerCase();
-        var score = 0;
-        for (var i = 0; i < terms.length; i++) {
-          if (t.indexOf(terms[i]) > -1) score += 3;
-          else if (x.indexOf(terms[i]) > -1) score += 1;
-          else return; // every word must match
-        }
-        hits.push({ item: item, score: score });
-      });
-      hits.sort(function (a, b) {
-        return b.score - a.score;
-      });
-      return hits.slice(0, 6).map(function (h) {
-        return h.item;
-      });
-    }
-
-    function snippet(item, terms) {
-      if (!item.text) return "";
-      var pos = item.text.toLowerCase().indexOf(terms[0]);
-      var start = Math.max(0, pos - 40);
-      return (
-        (start ? "…" : "") +
-        item.text.slice(start, start + 130) +
-        (item.text.length > start + 130 ? "…" : "")
-      );
-    }
-
-    function showHint() {
-      body.innerHTML =
-        '<div class="search-state"><p>Search services, news and pages.</p><div class="search-chips">' +
-        ["Services", "About", "News", "Contact"]
-          .map(function (w) {
-            return (
-              '<button type="button" class="search-chip">' + w + "</button>"
-            );
-          })
-          .join("") +
-        "</div></div>";
-    }
-
-    function render(q, results) {
-      if (!results.length) {
-        body.innerHTML =
-          '<div class="search-state"><p>No results for “' +
-          esc(q) +
-          "”.</p><p>Try a different word, such as logistics or sustainability.</p></div>";
-        return;
-      }
-      var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-      body.innerHTML =
-        '<ul class="search-results">' +
-        results
-          .map(function (r, i) {
-            var snip = snippet(r, terms);
-            return (
-              '<li><a class="search-result" href="' +
-              r.href +
-              '" style="--i:' +
-              i +
-              '">' +
-              '<span class="search-result-type">' +
-              r.type +
-              "</span><strong>" +
-              mark(r.title, terms) +
-              "</strong>" +
-              (snip ? "<small>" + mark(snip, terms) + "</small>" : "") +
-              "</a></li>"
-            );
-          })
-          .join("") +
-        "</ul>";
-    }
-
-    function run() {
-      var q = input.value.trim();
-      clearTimeout(timer);
-      var mine = ++token;
-      if (!q) return showHint();
-      if (!$(".spinner", body))
-        body.innerHTML =
-          '<div class="search-state" role="status"><span class="spinner" aria-hidden="true"></span>Searching…</div>';
-      timer = window.setTimeout(function () {
-        if (mine === token) render(q, search(q));
-      }, 450);
-    }
-
-    function open() {
-      if (modal.open) return;
-      if (!index) index = buildIndex();
-      input.value = "";
-      showHint();
-      modal.showModal();
-      input.focus();
-    }
-
-    function close(focusId) {
-      if (!modal.open || modal.classList.contains("is-closing")) return;
-      token++;
-      clearTimeout(timer);
-      function done() {
-        modal.classList.remove("is-closing");
-        modal.close();
-        var target = focusId && document.getElementById(focusId);
-        if (target) target.focus({ preventScroll: true }); // dialog.close() would otherwise return focus to the search button
-      }
-      if (prefersReducedMotion()) return done();
-      modal.classList.add("is-closing");
-      window.setTimeout(done, 220);
-    }
-
-    $$(".btn-search").forEach(function (btn) {
-      btn.addEventListener("click", open);
-    });
-    $(".search-close", modal).addEventListener("click", function () {
-      close();
-    });
-    modal.addEventListener("cancel", function (e) {
-      e.preventDefault();
-      close();
-    }); // Escape
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) close();
-    }); // backdrop
-    input.addEventListener("input", run);
-    $(".search-form", modal).addEventListener("submit", function (e) {
-      e.preventDefault();
-      var first = $(".search-result", body);
-      if (first) first.click(); // Enter opens the top result
-    });
-    body.addEventListener("click", function (e) {
-      var chip = e.target.closest(".search-chip");
-      if (chip) {
-        input.value = chip.textContent;
-        input.focus();
-        return run();
-      }
-      var link = e.target.closest(".search-result");
-      if (link) close(link.getAttribute("href").slice(1));
-    });
-
-    // Ctrl/Cmd+K or "/" opens search from anywhere
-    document.addEventListener("keydown", function (e) {
-      var typing = /^(input|textarea|select)$/i.test(
-        document.activeElement.tagName,
-      );
-      if (
-        (e.key === "k" && (e.ctrlKey || e.metaKey)) ||
-        (e.key === "/" && !typing)
-      ) {
-        e.preventDefault();
-        open();
-      }
-    });
-  }
-
   /* FAQ accordion: one answer open at a time */
   function initFaq() {
     var items = $$(".faq-item");
@@ -1240,7 +999,6 @@
     initHeroSlider();
     initScrollEffects();
     initCountUp();
-    initSearch();
     initFaq();
   }
 

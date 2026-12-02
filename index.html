@@ -140,250 +140,355 @@
 
     <!-- ===== MAIN HEADER ===== -->
     <header id="site-header" class="site-header">
-      <div class="container header-inner">
-        <a
-          href="#home"
-          class="logo"
-          aria-label="Greenstone Meridian Industries Limited, home"
-        >
-          <div class="logo-icon-wrap">
-            <svg
-              class="logo-mark"
-              viewBox="0 0 48 48"
-              role="img"
-              aria-label="GM monogram"
-            >
-              <path
-                d="M39 15A17 17 0 1 0 41 27H32"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="3.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M14 33V17l7 9 7-9v16"
-                fill="none"
-                stroke="#C6A15B"
-                stroke-width="3.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-          <span class="logo-text">
-            <span class="logo-name">GREENSTONE MERIDIAN</span>
-            <span class="logo-sub">INDUSTRIES LIMITED</span>
-          </span>
-        </a>
-
-        <button
-          class="nav-toggle"
-          id="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="Open navigation menu"
-        >
-          <span class="bar"></span><span class="bar"></span
-          ><span class="bar"></span>
-        </button>
-
-        <nav
-          id="primary-nav"
-          class="primary-nav"
-          aria-label="Primary navigation"
-        >
-          <ul class="nav-list">
-            <li><a href="#home" class="nav-link is-active">Home</a></li>
-            <li><a href="about.html" class="nav-link">About Us</a></li>
-            <li class="has-dropdown">
-              <a href="#services" class="nav-link">Our Services</a
-              ><button
-                class="dd-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="dd-services"
-                aria-label="Show our services menu"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-              <div class="dropdown" id="dd-services">
-                <div class="dropdown-inner">
-                  <a class="dd-item" href="#services" style="--i: 0"
-                    ><span class="dd-icon"
-                      ><svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M2 20h20M4 20V10l8-7 8 7v10M9 20v-5h6v5"
-                        /></svg></span
-                    ><span
-                      ><strong>Engineering &amp; Infrastructure</strong
-                      ><small
-                        >Design, build and maintain infrastructure.</small
-                      ></span
-                    ></a
-                  ><a class="dd-item" href="#services" style="--i: 1"
-                    ><span class="dd-icon"
-                      ><svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="1" y="3" width="15" height="13" />
-                        <path d="M16 8h4l3 3v5h-7V8z" />
-                        <circle cx="5.5" cy="18.5" r="2.5" />
-                        <circle cx="18.5" cy="18.5" r="2.5" /></svg></span
-                    ><span
-                      ><strong>Logistics &amp; Trade</strong
-                      ><small
-                        >Freight, supply chain and global trade.</small
-                      ></span
-                    ></a
-                  ><a class="dd-item" href="#services" style="--i: 2"
-                    ><span class="dd-icon"
-                      ><svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="2" y="7" width="4" height="17" />
-                        <rect x="10" y="4" width="4" height="20" />
-                        <rect x="18" y="2" width="4" height="22" /></svg></span
-                    ><span
-                      ><strong>Industrial Solutions</strong
-                      ><small>Equipment and systems for industry.</small></span
-                    ></a
-                  >
-                </div>
-              </div>
-            </li>
-            <li class="has-dropdown">
-              <a href="#products" class="nav-link">Products</a
-              ><button
-                class="dd-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="dd-products"
-                aria-label="Show products menu"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-              <div class="dropdown" id="dd-products">
-                <div class="dropdown-inner">
-                  <a class="dd-item" href="#products" style="--i: 0"
-                    ><span class="dd-icon"
-                      ><svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5"
-                        /></svg></span
-                    ><span
-                      ><strong>Engineering Materials</strong
-                      ><small
-                        >Materials for building and fabrication.</small
-                      ></span
-                    ></a
-                  ><a class="dd-item" href="#products" style="--i: 1"
-                    ><span class="dd-icon"
-                      ><svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M21 8 12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"
-                        /></svg></span
-                    ><span
-                      ><strong>Industrial Equipment</strong
-                      ><small>Machinery and spare parts.</small></span
-                    ></a
-                  ><a class="dd-item" href="#products" style="--i: 2"
-                    ><span class="dd-icon"
-                      ><svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="1" y="3" width="15" height="13" />
-                        <path d="M16 8h4l3 3v5h-7V8z" />
-                        <circle cx="5.5" cy="18.5" r="2.5" />
-                        <circle cx="18.5" cy="18.5" r="2.5" /></svg></span
-                    ><span
-                      ><strong>Trade Commodities</strong
-                      ><small>Goods sourced and shipped worldwide.</small></span
-                    ></a
-                  >
-                </div>
-              </div>
-            </li>
-            <li>
-              <a href="#sustainability" class="nav-link">Sustainability</a>
-            </li>
-          </ul>
-          <div class="nav-actions">
-            <button class="btn-search" type="button" aria-label="Search">
+      <div class="header-inner container">
+        <div class="nav-pill">
+          <a
+            href="#home"
+            class="logo"
+            aria-label="Greenstone Meridian Industries Limited, home"
+          >
+            <div class="logo-icon-wrap">
               <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                aria-hidden="true"
+                class="logo-mark"
+                viewBox="0 0 48 48"
+                role="img"
+                aria-label="GM monogram"
               >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg></button
-            ><a href="contact.html" class="btn-cta">Contact Us</a>
-          </div>
-        </nav>
+                <path
+                  d="M39 15A17 17 0 1 0 41 27H32"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M14 33V17l7 9 7-9v16"
+                  fill="none"
+                  stroke="#C6A15B"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="logo-text">
+              <span class="logo-name">GREENSTONE MERIDIAN</span>
+              <span class="logo-sub">INDUSTRIES LIMITED</span>
+            </span>
+          </a>
+
+          <button
+            class="nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open navigation menu"
+          >
+            <span class="bar"></span><span class="bar"></span
+            ><span class="bar"></span>
+          </button>
+
+          <nav
+            id="primary-nav"
+            class="primary-nav"
+            aria-label="Primary navigation"
+          >
+            <ul class="nav-list">
+              <li><a href="#home" class="nav-link is-active">Home</a></li>
+              <li><a href="about.html" class="nav-link">About Us</a></li>
+              <li class="has-dropdown">
+                <a href="#services" class="nav-link">Our Services</a
+                ><button
+                  class="dd-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="dd-services"
+                  aria-label="Show our services menu"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div class="dropdown mega-dropdown" id="dd-services">
+                  <div class="mega-inner">
+                    <!-- LEFT: dark panel -->
+                    <div
+                      class="mega-panel"
+                      style="
+                        background-image: url(&quot;https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80&quot;);
+                      "
+                    >
+                      <p class="mega-label">OUR SERVICES</p>
+                      <h3 class="mega-heading">
+                        Services &amp;<br />Solutions
+                      </h3>
+                      <p class="mega-desc">
+                        End-to-end industrial solutions that power progress
+                        across engineering, logistics and infrastructure.
+                      </p>
+                      <a href="#services" class="mega-cta">
+                        Explore All
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                    </div>
+
+                    <!-- MIDDLE: service cards -->
+                    <div class="mega-cards">
+                      <a class="mega-card" href="#services" style="--i: 0">
+                        <span class="mega-card-icon">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M2 20h20M4 20V10l8-7 8 7v10M9 20v-5h6v5" />
+                          </svg>
+                        </span>
+                        <span class="mega-card-body">
+                          <strong>Engineering &amp; Infrastructure</strong>
+                          <small
+                            >Design, build and maintain world-class
+                            infrastructure projects.</small
+                          >
+                        </span>
+                      </a>
+                      <a class="mega-card" href="#services" style="--i: 1">
+                        <span class="mega-card-icon">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect x="1" y="3" width="15" height="13" />
+                            <path d="M16 8h4l3 3v5h-7V8z" />
+                            <circle cx="5.5" cy="18.5" r="2.5" />
+                            <circle cx="18.5" cy="18.5" r="2.5" />
+                          </svg>
+                        </span>
+                        <span class="mega-card-body">
+                          <strong>Logistics &amp; Trade</strong>
+                          <small
+                            >Freight, supply chain and global trade
+                            solutions.</small
+                          >
+                        </span>
+                      </a>
+                      <a class="mega-card" href="#services" style="--i: 2">
+                        <span class="mega-card-icon">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect x="2" y="7" width="4" height="17" />
+                            <rect x="10" y="4" width="4" height="20" />
+                            <rect x="18" y="2" width="4" height="22" />
+                          </svg>
+                        </span>
+                        <span class="mega-card-body">
+                          <strong>Industrial Solutions</strong>
+                          <small
+                            >Heavy equipment, systems and support for
+                            industry.</small
+                          >
+                        </span>
+                      </a>
+                    </div>
+
+                    <!-- RIGHT: quick links -->
+                    <div class="mega-links">
+                      <p class="mega-links-label">QUICK LINKS</p>
+                      <ul>
+                        <li><a href="#services">All Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="contact.html">Get a Quote</a></li>
+                        <li><a href="#sustainability">Sustainability</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="has-dropdown">
+                <a href="#products" class="nav-link">Products</a
+                ><button
+                  class="dd-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="dd-products"
+                  aria-label="Show products menu"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div class="dropdown mega-dropdown" id="dd-products">
+                  <div class="mega-inner">
+                    <!-- LEFT: dark panel -->
+                    <div
+                      class="mega-panel"
+                      style="
+                        background-image: url(&quot;https://images.unsplash.com/photo-1634638022003-1e5928bb311f?auto=format&fit=crop&w=600&q=80&quot;);
+                      "
+                    >
+                      <p class="mega-label">OUR PRODUCTS</p>
+                      <h3 class="mega-heading">
+                        Products &amp;<br />Solutions
+                      </h3>
+                      <p class="mega-desc">
+                        Products that complement our services and deliver
+                        practical value to clients worldwide.
+                      </p>
+                      <a href="#products" class="mega-cta">
+                        Get in touch
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.5"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                    </div>
+
+                    <!-- MIDDLE: product cards -->
+                    <div class="mega-cards">
+                      <a class="mega-card" href="#products" style="--i: 0">
+                        <span class="mega-card-icon">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17l9 5 9-5"
+                            />
+                          </svg>
+                        </span>
+                        <span class="mega-card-body">
+                          <strong>Engineering Materials</strong>
+                          <small
+                            >Premium materials for building and fabrication
+                            projects.</small
+                          >
+                        </span>
+                      </a>
+                      <a class="mega-card" href="#products" style="--i: 1">
+                        <span class="mega-card-icon">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M21 8 12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v8"
+                            />
+                          </svg>
+                        </span>
+                        <span class="mega-card-body">
+                          <strong>Industrial Equipment</strong>
+                          <small
+                            >Heavy machinery, tools and spare parts
+                            supply.</small
+                          >
+                        </span>
+                      </a>
+                      <a class="mega-card" href="#products" style="--i: 2">
+                        <span class="mega-card-icon">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <rect x="1" y="3" width="15" height="13" />
+                            <path d="M16 8h4l3 3v5h-7V8z" />
+                            <circle cx="5.5" cy="18.5" r="2.5" />
+                            <circle cx="18.5" cy="18.5" r="2.5" />
+                          </svg>
+                        </span>
+                        <span class="mega-card-body">
+                          <strong>Trade Commodities</strong>
+                          <small
+                            >Goods sourced, graded and shipped worldwide.</small
+                          >
+                        </span>
+                      </a>
+                    </div>
+
+                    <!-- RIGHT: quick links -->
+                    <div class="mega-links">
+                      <p class="mega-links-label">QUICK LINKS</p>
+                      <ul>
+                        <li><a href="#products">All Products</a></li>
+                        <li><a href="contact.html">Contact Sales</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <a href="#sustainability" class="nav-link">Sustainability</a>
+              </li>
+            </ul>
+            <div class="nav-actions">
+              <a href="contact.html" class="btn-cta">Contact Us</a>
+            </div>
+          </nav>
+        </div>
+        <!-- /.nav-pill -->
       </div>
     </header>
 
@@ -639,6 +744,269 @@
               <span>Sustainable<br />Growth</span>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <!-- ===== COMPANY INTRO ===== -->
+      <section
+        id="company-intro"
+        class="section intro-section"
+        aria-labelledby="intro-title"
+      >
+        <div class="container intro-grid">
+          <!-- Left: text -->
+          <div class="intro-text reveal">
+            <span class="intro-pill">About us</span>
+            <h2 id="intro-title" class="intro-heading">
+              Combining advanced technologies with industry expertise
+            </h2>
+            <p class="intro-desc">
+              We develop and implement digital and engineering solutions that
+              help industrial producers work more efficiently, reduce costs and
+              plan confidently for the future.
+            </p>
+            <a href="about.html" class="intro-link">
+              More about the company
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Centre: world map image -->
+          <div class=""intro-map reveal">"
+            <img
+              src="images/map.png"
+              alt="World map showing our global presence"
+              class="intro-map-img"
+              loading="lazy"
+              width="800"
+              height="420"
+            />
+          </div>
+
+          <!-- Right: stats -->
+          <div class="intro-stats reveal">
+            <div class="intro-stat">
+              <span class="intro-stat-num">12</span>
+              <span class="intro-stat-label">countries of<br />presence</span>
+            </div>
+            <div class="intro-stat">
+              <span class="intro-stat-num">250<sup>+</sup></span>
+              <span class="intro-stat-label">partners<br />and clients</span>
+            </div>
+            <div class="intro-stat">
+              <span class="intro-stat-num">8</span>
+              <span class="intro-stat-label"
+                >years in the agri-tech<br />market</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SOLUTIONS / TECHNOLOGIES ===== -->
+      <section
+        id="solutions"
+        class="section solutions-section"
+        aria-labelledby="solutions-title"
+      >
+        <div class="container">
+          <!-- Section header -->
+          <div class="solutions-header reveal">
+            <div>
+              <span class="intro-pill">Our solutions</span>
+              <h2 id="solutions-title" class="solutions-heading">
+                Technologies that<br />deliver results
+              </h2>
+            </div>
+            <a href="#solutions" class="view-all-link">
+              All solutions
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Featured card (large) -->
+          <article
+            class="sol-card sol-card--featured reveal"
+            aria-label="Precision farming solution"
+          >
+            <div
+              class="sol-card-bg"
+              style="
+                background-image: url(&quot;https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1600&q=80&quot;);
+              "
+              aria-hidden="true"
+            ></div>
+            <div class="sol-card-overlay" aria-hidden="true"></div>
+            <div class="sol-card-body">
+              <div class="sol-card-left">
+                <span class="sol-label">Precision farming</span>
+                <h3 class="sol-title">Digital field<br />monitoring</h3>
+                <p class="sol-desc">
+                  We analyse soil condition, crop health and weather in real
+                  time, giving producers the data they need to act decisively.
+                </p>
+                <a href="#solutions" class="btn-sol-cta">
+                  Learn more
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+              <div class="sol-card-features">
+                <div class="sol-feature">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 20h9" />
+                    <path
+                      d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"
+                    />
+                  </svg>
+                  <span>Sensors &amp; analytics</span>
+                </div>
+                <div class="sol-feature">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                  </svg>
+                  <span>Yield forecasting</span>
+                </div>
+                <div class="sol-feature">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7z"
+                    />
+                    <circle cx="12" cy="9" r="2.5" />
+                  </svg>
+                  <span>Resource efficiency</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Two smaller cards -->
+          <div class="sol-cards-row">
+            <article
+              class="sol-card sol-card--small reveal"
+              aria-label="Agricultural machinery solution"
+            >
+              <div
+                class="sol-card-bg"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80&quot;);
+                "
+                aria-hidden="true"
+              ></div>
+              <div class="sol-card-overlay" aria-hidden="true"></div>
+              <div class="sol-card-body">
+                <span class="sol-label">Agricultural equipment</span>
+                <h3 class="sol-title">Modern machinery<br />for every task</h3>
+                <p class="sol-desc">
+                  We source and supply the equipment best matched to your
+                  operation.
+                </p>
+                <a href="#solutions" class="sol-more-link">
+                  More
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="sol-card sol-card--small reveal"
+              aria-label="Consulting solution"
+            >
+              <div
+                class="sol-card-bg"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80&quot;);
+                "
+                aria-hidden="true"
+              ></div>
+              <div class="sol-card-overlay" aria-hidden="true"></div>
+              <div class="sol-card-body">
+                <span class="sol-label">Consulting</span>
+                <h3 class="sol-title">Expert support<br />at every stage</h3>
+                <p class="sol-desc">
+                  We help implement solutions, train your team and stay
+                  available.
+                </p>
+                <a href="#solutions" class="sol-more-link">
+                  More
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -1114,44 +1482,6 @@
         </div>
       </div>
     </footer>
-
-    <dialog id="search-modal" class="search-modal" aria-label="Search the site">
-      <form class="search-form" role="search" autocomplete="off">
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.35-4.35" />
-        </svg>
-        <input
-          id="search-input"
-          type="search"
-          placeholder="Search services, news and pages"
-          aria-label="Search"
-        />
-        <button type="button" class="search-close" aria-label="Close search">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </form>
-      <div class="search-body" id="search-body" aria-live="polite"></div>
-    </dialog>
 
     <script src="script.js" defer></script>
   </body>
