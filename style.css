@@ -189,7 +189,7 @@ address {
   justify-content: space-between;
   gap: 0.5rem;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1060px;
   margin-inline: auto;
   background: rgba(10, 22, 40, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -2554,5 +2554,241 @@ address {
   .solutions-header {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+.service-card-img--trade {
+  background-color: #0d2535;
+  background-image: url("https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80");
+}
+.service-card-img--agric {
+  background-color: #1a3520;
+  background-image: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80");
+}
+.service-card-img--procurement {
+  background-color: #152030;
+  background-image: url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80");
+}
+.service-card-img--technology {
+  background-color: #101e30;
+  background-image: url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80");
+}
+.service-card-img--realestate {
+  background-color: #1a2535;
+  background-image: url("https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=900&q=80");
+}
+.service-card-img--oilgas {
+  background-color: #1a1a2a;
+  background-image: url("https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=80");
+}
+
+.service-cards--six {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+@media (max-width: 860px) {
+  .service-cards--six {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .service-cards--six {
+    grid-template-columns: 1fr;
+  }
+}
+
+.float-actions {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 2rem;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.float-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  max-width: 46px;
+  white-space: nowrap;
+}
+
+.float-btn:hover {
+  max-width: 180px;
+  padding: 0.7rem 1.3rem 0.7rem 1rem;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+}
+
+.float-btn svg {
+  flex-shrink: 0;
+}
+
+.float-btn-label {
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 0.25s ease 0.05s,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+  pointer-events: none;
+}
+
+.float-btn:hover .float-btn-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.float-btn--whatsapp {
+  background: #25d366;
+}
+
+.float-btn--whatsapp:hover {
+  background: #20bd5a;
+  color: var(--white);
+}
+
+.voicemail-btn {
+  position: fixed;
+  right: 0;
+  top: 30vh;
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.1rem 0.85rem 0.95rem;
+  border-radius: 999px 0 0 999px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  max-width: 50px;
+  white-space: nowrap;
+  animation: floatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+
+.voicemail-btn:hover {
+  background: var(--navy-mid);
+  color: var(--white);
+  max-width: 190px;
+  padding: 0.85rem 1.3rem 0.85rem 1rem;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+}
+
+.voicemail-btn svg {
+  flex-shrink: 0;
+}
+
+.voicemail-btn-label {
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 0.25s ease 0.05s,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.05s;
+  pointer-events: none;
+}
+
+.voicemail-btn:hover .voicemail-btn-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 540px) {
+  .voicemail-btn {
+    top: 26vh;
+    max-width: 46px;
+    padding: 0.75rem 0.85rem 0.75rem 0.75rem;
+  }
+
+  .voicemail-btn:hover {
+    max-width: 46px;
+    padding: 0.75rem 0.85rem 0.75rem 0.75rem;
+  }
+
+  .voicemail-btn-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voicemail-btn {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .float-actions {
+    right: 0.75rem;
+    bottom: 1.25rem;
+    gap: 0.6rem;
+  }
+
+  .float-btn {
+    padding: 0.65rem 0.75rem;
+    max-width: 42px;
+  }
+
+  .float-btn:hover {
+    max-width: 42px;
+    padding: 0.65rem 0.75rem;
+    transform: scale(1.08);
+  }
+
+  .float-btn-label {
+    display: none;
+  }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.float-btn--whatsapp {
+  animation: floatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-btn--whatsapp {
+    animation: none;
+  }
+  .float-btn {
+    transition: none;
   }
 }

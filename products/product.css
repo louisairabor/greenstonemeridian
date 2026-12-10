@@ -1,0 +1,191 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap");
+
+.prod-hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h, 90px) + 3rem);
+  padding-bottom: 5rem;
+  overflow: hidden;
+}
+
+.prod-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #0a1829;
+  background-size: cover;
+  background-position: center;
+}
+
+.prod-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(6, 16, 30, 0.88) 0%,
+    rgba(6, 16, 30, 0.6) 60%,
+    rgba(6, 16, 30, 0.3) 100%
+  );
+}
+
+.prod-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.prod-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 1.2rem;
+}
+
+.prod-breadcrumb a {
+  color: rgba(255,255,255,0.65);
+  transition: color var(--ease);
+}
+
+.prod-breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.prod-breadcrumb-sep {
+  opacity: 0.5;
+}
+
+.prod-breadcrumb-current {
+  color: var(--gold);
+}
+
+.prod-hero-title {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.prod-hero-desc {
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  color: rgba(255,255,255,0.82);
+  line-height: 1.7;
+  max-width: 580px;
+}
+
+.prod-section {
+  padding-block: clamp(4rem, 7vw, 6rem);
+  background: var(--white);
+}
+
+.prod-section-title {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.prod-section-desc {
+  font-size: 1rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+
+.prod-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
+}
+
+.prod-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(198,161,91,0.35);
+}
+
+.prod-card-img {
+  width: 100%;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  background-color: #e8ecf0;
+  flex-shrink: 0;
+}
+
+.prod-card-body {
+  padding: 1.4rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.prod-card-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.prod-card-desc {
+  font-size: 0.875rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 1.2rem;
+}
+
+.btn-enquire {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.65rem 1.2rem;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+  transition: background var(--ease), transform 0.2s ease;
+}
+
+.btn-enquire:hover {
+  background: #b8912f;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .prod-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .prod-hero {
+    min-height: 380px;
+    padding-bottom: 3rem;
+  }
+
+  .prod-grid {
+    grid-template-columns: 1fr;
+  }
+}
